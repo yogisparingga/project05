@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Monitoring Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ Server Monitoring Dashboard</h1>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Servers</span>
+                    <span class="stat-value" id="totalServers">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Online</span>
+                    <span class="stat-value online" id="onlineServers">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Offline</span>
+                    <span class="stat-value offline" id="offlineServers">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="server-list">
+            <h2>Servers</h2>
+            <div id="serversList" class="servers-grid">
+                <p class="loading">Loading servers...</p>
+            </div>
+        </div>
+
+        <div id="serverDetails" class="server-details" style="display: none;">
+            <div class="details-header">
+                <h2 id="serverName">Server Details</h2>
+                <button onclick="closeDetails()" class="btn-close">✕</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+                <button class="tab-btn" onclick="showTab('system')">System</button>
+                <button class="tab-btn" onclick="showTab('network')">Network</button>
+                <button class="tab-btn" onclick="showTab('mysql')">MySQL</button>
+                <button class="tab-btn" onclick="showTab('security')">Security</button>
+                <button class="tab-btn" onclick="showTab('webserver')">Web Server</button>
+            </div>
+
+            <div id="tab-overview" class="tab-content active">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>CPU Usage</h3>
+                        <canvas id="cpuChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Memory Usage</h3>
+                        <canvas id="memoryChart"></canvas>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Disk Usage</h3>
+                        <div id="diskInfo" class="info-container">
+                            <p class="loading">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Network</h3>
+                        <div id="networkInfo" class="info-container">
+                            <p class="loading">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-system" class="tab-content">
+                <div class="metric-card">
+                    <h3>System Information</h3>
+                    <div id="systemInfo" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Load Average</h3>
+                    <canvas id="loadChart"></canvas>
+                </div>
+            </div>
+
+            <div id="tab-network" class="tab-content">
+                <div class="metric-card">
+                    <h3>Network I/O</h3>
+                    <div id="networkDetails" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Active Connections</h3>
+                    <div id="connectionsInfo" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-mysql" class="tab-content">
+                <div class="metric-card">
+                    <h3>MySQL Status</h3>
+                    <div id="mysqlStatus" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Slow Queries</h3>
+                    <div id="slowQueries" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-security" class="tab-content">
+                <div class="metric-card">
+                    <h3>Security Events</h3>
+                    <div id="securityEvents" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Failed Login Attempts</h3>
+                    <div id="failedLogins" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-webserver" class="tab-content">
+                <div class="metric-card">
+                    <h3>Web Server Status</h3>
+                    <div id="webserverStatus" class="info-container">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

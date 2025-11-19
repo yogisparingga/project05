@@ -1,0 +1,60 @@
+# Server Monitoring Agent Configuration
+
+# API Server Configuration
+api_server:
+  url: "http://localhost:3000"
+  api_key: "your-api-key-here"
+
+# Server Information
+server:
+  hostname: ""  # Auto-detected if empty
+  server_id: ""  # Auto-generated if empty
+
+# Monitoring Intervals (in seconds)
+intervals:
+  system: 30        # CPU, RAM, Disk
+  network: 30       # Network stats
+  mysql: 60         # MySQL monitoring
+  webserver: 30     # Apache/Nginx
+  file_changes: 60  # File system monitoring
+  security: 60      # Login logs, auth logs
+
+# MySQL Configuration
+mysql:
+  enabled: true
+  host: "localhost"
+  port: 3306
+  user: "monitoring_user"
+  password: "monitoring_password"
+  slow_query_time: 2  # seconds
+
+# File Monitoring
+file_monitoring:
+  enabled: true
+  paths:
+    - "/home/*/public_html"
+  exclude_patterns:
+    - "*.log"
+    - "*.tmp"
+    - "cache/*"
+
+# Web Server Monitoring
+webserver:
+  enabled: true
+  type: "auto"  # auto, apache, nginx
+  apache_status_url: "http://localhost/server-status"
+  nginx_status_url: "http://localhost/nginx_status"
+
+# Security Monitoring
+security:
+  enabled: true
+  log_files:
+    - "/var/log/auth.log"
+    - "/var/log/secure"
+  monitor_root_login: true
+  alert_failed_attempts: 5
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "/var/log/monitoring-agent.log"
